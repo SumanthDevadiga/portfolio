@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sumanth S – Full-Stack .NET &amp; Angular Engineer</title>
+<meta name="claude:search" content="Personal portfolio website of Sumanth S, a software development engineer in Bengaluru who builds .NET Core, Angular and Azure cloud applications. The page has an animated event-stream hero, work experience timeline, skills, certifications, education and contact links. Similar to a developer resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF1F6; --surface:#FFFFFF; --ink:#13202C; --muted:#4F6172; --line:#CCD6E0;
+  --accent:#2748E0; --accent-ink:#FFFFFF; --idle:#C77A0A; --ok:#12805C;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E161F; --surface:#16212C; --ink:#E7EEF5; --muted:#9FB0C0; --line:#2A3947;
+    --accent:#86A0FF; --accent-ink:#0E161F; --idle:#F0B04E; --ok:#4FD1A1; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E161F; --surface:#16212C; --ink:#E7EEF5; --muted:#9FB0C0; --line:#2A3947;
+  --accent:#86A0FF; --accent-ink:#0E161F; --idle:#F0B04E; --ok:#4FD1A1; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;margin-bottom:28px}
+h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+
+header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.15rem;text-decoration:none}
+.nav nav{display:flex;gap:22px;align-items:center}
+.nav nav a{text-decoration:none;color:var(--muted);font-size:.95rem}
+.nav nav a:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media(max-width:700px){.nav nav a{display:none}}
+
+.hero{padding:72px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:700}
+.role{font-family:var(--display);font-size:1.35rem;color:var(--accent);margin:18px 0 18px;font-weight:500}
+.lead{color:var(--muted);font-size:1.15rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:500;border:1px solid var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* Event stream panel */
+.stream{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stream-h{display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.stream-h b{font-family:var(--display);color:var(--ink);font-size:1rem}
+.vm{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.82rem}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);transition:background .4s}
+.vm[data-s="idle"] .dot{background:var(--idle)}
+.vm[data-s="stopped"] .dot{background:var(--line)}
+.vm[data-s="stopped"]{color:var(--muted)}
+.state{min-width:7ch;text-align:right}
+.log{padding:12px 18px;font-family:var(--mono);font-size:.78rem;color:var(--muted);min-height:84px;line-height:1.55}
+.log div:first-child{color:var(--ink)}
+.saved{display:flex;justify-content:space-between;padding:12px 18px;background:var(--bg);font-size:.9rem}
+.saved b{font-family:var(--display);color:var(--ok);font-size:1.05rem}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.facts{display:grid;gap:14px;align-content:start}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.fact b{font-family:var(--display);font-size:1.7rem;display:block;line-height:1.1}
+.fact span{color:var(--muted);font-size:.95rem}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+
+.tl{position:relative;margin:0;padding:0 0 0 28px;list-style:none;border-left:2px solid var(--line)}
+.tl>li{position:relative;padding-bottom:40px}
+.tl>li::before{content:"";position:absolute;left:-37px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.when{color:var(--muted);font-size:.95rem;margin:4px 0 10px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:.98rem;margin:0 0 14px;max-width:70ch}
+.tl ul{margin:0;padding-left:1.15em;max-width:72ch}
+.tl li li{margin-bottom:8px}
+.tl li li::marker{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem;color:var(--muted);background:var(--surface)}
+
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.sk{padding:18px 0;border-bottom:1px solid var(--line)}
+.sk h3{font-size:1.05rem;margin-bottom:6px}
+.sk p{color:var(--muted);margin:0;font-size:.98rem}
+@media(max-width:700px){.skills{grid-template-columns:1fr}}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item p{margin:0;color:var(--muted);font-size:.97rem}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+
+.contact{text-align:left}
+.contact h2{font-size:clamp(2.2rem,6vw,4rem)}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot{transition:none}}
+@media print{header.nav,#theme{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Sumanth S</a>
+    <nav aria-label="Primary">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch colour theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Sumanth S</h1>
+      <p class="role">Full-stack engineer, .NET Core &amp; Angular</p>
+      <p class="lead">I build web apps, APIs and cloud services that stay fast and cost less to run. Right now I’m working on CloudLabs at Spektra Systems, a platform for hands-on labs across Azure, AWS and GCP.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:sumanthtrasi@gmail.com">Email me</a>
+        <a class="btn" href="#experience">See my work</a>
+      </div>
+    </div>
+
+    <div class="stream" aria-label="Animated demo of an idle virtual machine tracker">
+      <div class="stream-h"><b>Idle Tracker</b><span>live demo</span></div>
+      <div id="vms"></div>
+      <div class="log" id="log" aria-live="off"></div>
+      <div class="saved"><span>Idle machines stopped</span><b id="count">0</b></div>
+    </div>
+  </div>
+</div>
+
+<section id="about"><div class="wrap about">
+  <div>
+    <h2>About</h2>
+    <p>I’m a software development engineer with over three years of experience across the stack: C# and .NET Core on the server, Angular in the browser, and SQL Server underneath.</p>
+    <p>I like event-driven designs on Azure Service Bus, tuning slow queries, and modernising legacy code until it’s easy to change. I work in Agile teams with CI/CD, unit tests and clear code reviews.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>30%</b><span>lower cloud infrastructure cost from the Idle Tracker</span></div>
+    <div class="fact"><b>10%</b><span>faster system performance after migrating legacy apps to .NET Core</span></div>
+    <div class="fact"><b>Extra Miler Award</b><span>Spektra Systems, 2024</span></div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <ol class="tl">
+    <li>
+      <h3>Software Development Engineer, Spektra Systems</h3>
+      <p class="when">Aug 2023 to present · Remote</p>
+      <p class="proj"><b>CloudLabs:</b> a cloud-agnostic lab platform for training, workshops, demos and proofs of concept across Azure, AWS and GCP.</p>
+      <ul>
+        <li>Designed and built a cross-platform Idle Tracker with .NET Core and Azure Service Bus. It cut cloud costs by 30% and runs on both Azure and AWS virtual machines.</li>
+        <li>Migrated legacy applications to modern .NET Core, improving performance by 10% and reducing latency.</li>
+        <li>Built full-stack features for CloudLabs, from backend services and stored procedures to frontend integration.</li>
+        <li>Wrote .NET Core services using dependency injection, service layers and AutoMapper.</li>
+        <li>Used Azure Queue messaging for asynchronous event and activity processing.</li>
+        <li>Tuned SQL Server stored procedures and queries to speed up responses.</li>
+        <li>Automated resource provisioning and deployment across Azure and AWS.</li>
+      </ul>
+      <div class="tags"><span class="tag">.NET Core</span><span class="tag">C#</span><span class="tag">Azure Service Bus</span><span class="tag">SQL Server</span><span class="tag">AWS</span></div>
+    </li>
+    <li>
+      <h3>Associate Software Development Engineer Intern, Spektra Systems</h3>
+      <p class="when">Mar 2023 to Aug 2023</p>
+      <ul>
+        <li>Built a content management feature with .NET Core Web API and Angular that organises content, automates deletion workflows and triggers alerts.</li>
+        <li>Fixed critical bugs and optimised several API endpoints, improving performance and stability through testing.</li>
+      </ul>
+      <div class="tags"><span class="tag">Angular</span><span class="tag">.NET Core Web API</span></div>
+    </li>
+  </ol>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="sk"><h3>Languages</h3><p>C#, TypeScript, JavaScript, SQL, HTML5, CSS3</p></div>
+    <div class="sk"><h3>Frameworks</h3><p>.NET Core, .NET Core Web API, Angular</p></div>
+    <div class="sk"><h3>Cloud and DevOps</h3><p>Azure (VMs, Functions, App Services, Storage, Service Bus), AWS, OCI, Azure DevOps, CI/CD</p></div>
+    <div class="sk"><h3>Databases</h3><p>SQL Server, MySQL, stored procedures, query optimisation</p></div>
+    <div class="sk"><h3>Practices</h3><p>REST API design, dependency injection, event-driven architecture, microservices, unit testing, Agile/Scrum</p></div>
+    <div class="sk"><h3>Tools</h3><p>Git, GitHub, Visual Studio, AutoMapper, Windows, Linux</p></div>
+  </div>
+</div></section>
+
+<section id="background"><div class="wrap cols">
+  <div>
+    <h2>Education</h2>
+    <div class="item"><h3>MCA, Reva University</h3><p>2021 to 2023 · CGPA 8.24 / 10</p></div>
+    <div class="item"><h3>BCA, SJR College of Science, Arts and Commerce</h3><p>2018 to 2021 · CGPA 8.72 / 10</p></div>
+    <div class="item"><h3>Pre-University, Sri Venkateshwara PU College</h3><p>2016 to 2018 · 72.16%</p></div>
+  </div>
+  <div>
+    <h2>Certifications</h2>
+    <div class="item"><h3>AZ-900: Microsoft Azure Fundamentals</h3><p>Microsoft</p></div>
+    <div class="item"><h3>98-383: Introduction to Programming Using HTML and CSS</h3><p>Microsoft Technology Associate</p></div>
+    <div class="item"><h3>Languages</h3><p>English, Kannada, Telugu, Hindi</p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Let’s talk</h2>
+  <p>I’m based in Bengaluru and open to conversations about full-stack and cloud engineering roles.</p>
+  <div class="links">
+    <a class="btn primary" href="mailto:sumanthtrasi@gmail.com">sumanthtrasi@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/sumanth-devadiga-638216216/" rel="noopener">LinkedIn</a>
+    <a class="btn" href="tel:+917829377461">+91 78293 77461</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Sumanth S. Bengaluru, India.</div></footer>
+
+<script>
+(function(){
+  // Theme toggle (per-viewer, guarded)
+  var root=document.documentElement,btn=document.getElementById('theme');
+  try{var t=localStorage.getItem('theme');if(t)root.setAttribute('data-theme',t)}catch(e){}
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    var next=dark?'light':'dark';root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+  });
+
+  // Idle tracker demo
+  var vms=[{n:'vm-azure-01',c:'Azure'},{n:'vm-aws-02',c:'AWS'},{n:'vm-azure-03',c:'Azure'},{n:'vm-aws-04',c:'AWS'}];
+  var box=document.getElementById('vms'),log=document.getElementById('log'),count=document.getElementById('count');
+  var rows=vms.map(function(v){
+    var d=document.createElement('div');d.className='vm';d.dataset.s='active';
+    d.innerHTML='<span class="dot"></span><span>'+v.n+' · '+v.c+'</span><span class="state">active</span>';
+    box.appendChild(d);return d;
+  });
+  var lines=[],stopped=0;
+  function say(m){lines.unshift(m);lines=lines.slice(0,4);log.innerHTML=lines.map(function(l){return '<div>'+l+'</div>'}).join('')}
+  function set(i,s){rows[i].dataset.s=s;rows[i].querySelector('.state').textContent=s}
+  say('Tracker listening on Service Bus');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){set(1,'idle');set(3,'stopped');count.textContent='1';return}
+  function cycle(){
+    var i=Math.floor(Math.random()*vms.length);
+    if(rows[i].dataset.s!=='active')return;
+    set(i,'idle');say('idle event from '+vms[i].n);
+    setTimeout(function(){say('policy: shut down '+vms[i].n)},900);
+    setTimeout(function(){set(i,'stopped');stopped++;count.textContent=stopped;say(vms[i].n+' stopped')},1800);
+    setTimeout(function(){set(i,'active');say(vms[i].n+' started by a learner')},5200);
+  }
+  setInterval(cycle,2600);
+})();
+</script>
+</body>
+</html>
